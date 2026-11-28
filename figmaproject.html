@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three Stops, One Passport</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+  
+    .page-wrapper {
+      --bg-main: #16120f;
+      --bg-surface: #211c17;
+      --bg-surface-hover: #2b241d;
+      --text-primary: #f4efe6;
+      --text-muted: #a69c8e;
+      --border-color: rgba(244, 239, 230, 0.12);
+      --accent: #df9f43;
+      --accent-hover: #c98b32;
+      --accent-route: #d45d3b;
+      --grid-line: rgba(244, 239, 230, 0.035);
+
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+      min-height: 100vh;
+      background-color: var(--bg-main);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 72px 72px;
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      font-family: var(--font-sans);
+    }
+
+ 
+    #theme-toggle:checked ~ .page-wrapper {
+      --bg-main: #f4efe6;
+      --bg-surface: #fcf9f2;
+      --bg-surface-hover: #ebe4d6;
+      --text-primary: #1a1512;
+      --text-muted: #665c50;
+      --border-color: rgba(26, 21, 18, 0.14);
+      --accent: #b87b22;
+      --accent-hover: #9c6517;
+      --accent-route: #c04b2a;
+      --grid-line: rgba(26, 21, 18, 0.045);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: var(--font-serif);
+      letter-spacing: -0.01em;
+    }
+
+    .font-mono-tag {
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    
+    .accent-rule {
+      width: 56px;
+      height: 2px;
+      background-color: var(--accent);
+      margin-top: 0.75rem;
+    }
+
+   
+    .site-nav {
+      background-color: rgba(22, 18, 15, 0.88);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    #theme-toggle:checked ~ .page-wrapper .site-nav {
+      background-color: rgba(252, 249, 242, 0.9);
+    }
+
+    .nav-link-custom {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link-custom:hover {
+      color: var(--accent);
+    }
+
+
+    .theme-btn {
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--text-primary);
+      padding: 0.38rem 0.85rem;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      user-select: none;
+    }
+
+    .theme-btn:hover {
+      background-color: var(--accent);
+      color: #16120f;
+      transform: translateY(-1px);
+    }
+
+    .theme-btn .icon-sun { display: inline; }
+    .theme-btn .icon-moon { display: none; }
+
+    #theme-toggle:checked ~ .page-wrapper .theme-btn .icon-sun { display: none; }
+    #theme-toggle:checked ~ .page-wrapper .theme-btn .icon-moon { display: inline; }
+
+   
+    .btn-figma {
+      background-color: var(--accent);
+      color: #16120f;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-figma:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #16120f;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(223, 159, 67, 0.25);
+    }
+
+    .btn-github {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-github:hover {
+      background-color: var(--bg-surface-hover);
+      color: var(--text-primary);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ===== Hero ===== */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 2px;
+      border: 1px solid var(--accent);
+      background-color: rgba(22, 18, 15, 0.55);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    #theme-toggle:checked ~ .page-wrapper .hero-badge {
+      background-color: rgba(252, 249, 242, 0.85);
+    }
+
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-route);
+      display: inline-block;
+    }
+
+    .text-muted-custom {
+      color: var(--text-muted);
+    }
+
+ 
+    .filter-radio {
+      display: none;
+    }
+
+    .filter-label {
+      cursor: pointer;
+      padding: 0.45rem 1rem;
+      border-radius: 2px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .filter-label:hover {
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    #filter-all:checked ~ .filter-bar label[for="filter-all"],
+    #filter-core:checked ~ .filter-bar label[for="filter-core"],
+    #filter-ui:checked ~ .filter-bar label[for="filter-ui"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #16120f;
+      font-weight: 700;
+    }
+
+
+    #filter-core:checked ~ .screens-grid .screen-item:not(.cat-core) {
+      display: none;
+    }
+
+    #filter-ui:checked ~ .screens-grid .screen-item:not(.cat-ui) {
+      display: none;
+    }
+
+   
+    .screen-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      height: 100%;
+    }
+
+    .screen-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .screen-thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2a221b, #1a1511);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .screen-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .screen-card:hover .screen-thumb-wrap img {
+      transform: scale(1.04);
+    }
+
+    .screen-index-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: rgba(22, 18, 15, 0.82);
+      border: 1px solid var(--accent);
+      color: #f4efe6;
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      background: rgba(22, 18, 15, 0.86);
+      border: 1px solid rgba(244, 239, 230, 0.2);
+      color: #f4efe6;
+      padding: 0.28rem 0.65rem;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .screen-card:hover .zoom-hint {
+      opacity: 1;
+    }
+
+   
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 11, 9, 0.88);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 999;
+    }
+
+    .lightbox:target {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      max-width: 860px;
+      width: 100%;
+      padding: 1.25rem;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .lightbox-box img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      border-radius: 2px;
+      background: var(--bg-main);
+    }
+
+   
+    .spec-details {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 1.05rem 1.3rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .spec-details[open] {
+      border-color: var(--accent);
+    }
+
+    .spec-details summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .spec-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .spec-details summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    .spec-details[open] summary::after {
+      content: "−";
+      color: var(--accent-route);
+    }
+
+   
+    .site-footer {
+      border-top: 1px dashed rgba(212, 93, 59, 0.4);
+      background-color: var(--bg-surface);
+    }
+  </style>
+</head>
+<body>
+  
+  <input type="checkbox" id="theme-toggle" class="d-none" />
+
+  <div class="page-wrapper">
+    
+    <nav class="site-nav py-3">
+      <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <a href="#" class="text-decoration-none font-serif fw-bold fs-4 d-flex align-items-center gap-2" style="color: var(--text-primary);">
+          <span class="hero-dot"></span>
+          <span>My Digital Travel Diary</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-4">
+          <a href="#screens" class="nav-link-custom d-none d-md-inline">Screens</a>
+          <a href="#details" class="nav-link-custom d-none d-md-inline">Project Specs</a>
+
+          <label for="theme-toggle" class="theme-btn" title="Switch Light/Dark Mode">
+            <span class="icon-sun"><i class="bi bi-sun"></i> Light</span>
+            <span class="icon-moon"><i class="bi bi-moon-stars"></i> Dark</span>
+          </label>
+        </div>
+      </div>
+    </nav>
+
+    
+    <header class="py-5">
+      <div class="container py-4 text-center">
+        <h1 class="display-4 fw-bold mb-3">Three Stops, One Passport</h1>
+        <div class="accent-rule mx-auto mb-4"></div>
+        <p class="lead text-muted-custom mx-auto mb-4" style="max-width: 640px; font-size: 1.05rem;">
+          Explore the screens, layout system, and interactive prototype directly in Figma, or check out the source code and other projects on GitHub.
+        </p>
+
+        
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+          
+          <a
+            href="https://www.figma.com/design/C9bwUuFgz4u8y5BxbVw0Xn/Three-Stops--One-Passport-%E2%80%93-Digital-Travel-Diary?node-id=0-1&t=pRNhbQaHKHTTSnDj-1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-figma px-4 py-2 d-inline-flex align-items-center gap-2"
+          >
+            <i class="bi bi-box-arrow-up-right"></i> Open Figma File
+          </a>
+
+          
+          <a
+            href="https://github.com/aryangulhare-oss/ThreeStopsOnePassport"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-github px-4 py-2 d-inline-flex align-items-center gap-2"
+          >
+            <i class="bi bi-github"></i> GitHub Profile
+          </a>
+        </div>
+      </div>
+    </header>
+
+    
+    <main id="screens" class="py-4">
+      <div class="container">
+        
+        <input type="radio" name="screen-filter" id="filter-all" class="filter-radio" checked />
+        <input type="radio" name="screen-filter" id="filter-core" class="filter-radio" />
+        <input type="radio" name="screen-filter" id="filter-ui" class="filter-radio" />
+
+        <div class="filter-bar d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+          <div>
+            <h2 class="h3 fw-bold mb-0">Project Screens</h2>
+            <div class="accent-rule"></div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <label for="filter-all" class="filter-label">All Screens</label>
+            <label for="filter-core" class="filter-label">Core Pages</label>
+            <label for="filter-ui" class="filter-label">Components &amp; Flows</label>
+          </div>
+        </div>
+
+        
+        <div class="row g-4 screens-grid">
+          
+          <div class="col-12 col-md-6 col-lg-4 screen-item cat-core">
+            <a href="01_Intro.png" class="text-decoration-none" style="color: inherit;">
+              <div class="screen-card">
+                <div class="screen-thumb-wrap">
+                  
+                  <img src="01_Intro.png" alt="Screen 1 Preview" />
+                  <span class="screen-index-badge">01</span>
+                  <span class="zoom-hint"><i class="bi bi-arrows-fullscreen"></i> Preview</span>
+                </div>
+                <div class="p-3">
+                  <h3 class="h5 fw-bold mb-1">Front Page</h3>
+                  <p class="small text-muted-custom mb-0">A digital travel diary for exploring three stops on one passport.</p>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          
+          <div class="col-12 col-md-6 col-lg-4 screen-item cat-core">
+            <a href="Screenshot 2026-11-28 213749.png" class="text-decoration-none" style="color: inherit;">
+              <div class="screen-card">
+                <div class="screen-thumb-wrap">
+                  <img src="Screenshot 2026-11-28 213749.png" alt="Screen 2 Preview" />
+                  <span class="screen-index-badge">02</span>
+                  <span class="zoom-hint"><i class="bi bi-arrows-fullscreen"></i> Preview</span>
+                </div>
+                <div class="p-3">
+                  <h3 class="h5 fw-bold mb-1">Prototype Overview</h3>
+                  <p class="small text-muted-custom mb-0">An overview of the interactive prototype and its key features.</p>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          
+          <div class="col-12 col-md-6 col-lg-4 screen-item cat-core">
+            <a href="04_Map_Hop_Japan-Italy.png" class="text-decoration-none" style="color: inherit;">
+              <div class="screen-card">
+                <div class="screen-thumb-wrap">
+                  <img src="04_Map_Hop_Japan-Italy.png" alt="Screen 3 Preview" />
+                  <span class="screen-index-badge">03</span>
+                  <span class="zoom-hint"><i class="bi bi-arrows-fullscreen"></i> Preview</span>
+                </div>
+                <div class="p-3">
+                  <h3 class="h5 fw-bold mb-1">Map hopping</h3>
+                  <p class="small text-muted-custom mb-0">Navigating between different locations on the map.</p>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          
+          <div class="col-12 col-md-6 col-lg-4 screen-item cat-ui">
+            <a href="06_Italy_Food-Local.png" class="text-decoration-none" style="color: inherit;">
+              <div class="screen-card">
+                <div class="screen-thumb-wrap">
+                  <img src="06_Italy_Food-Local.png" alt="Screen 4 Preview" />
+                  <span class="screen-index-badge">04</span>
+                  <span class="zoom-hint"><i class="bi bi-arrows-fullscreen"></i> Preview</span>
+                </div>
+                <div class="p-3">
+                  <h3 class="h5 fw-bold mb-1">Italy: Food & Local</h3>
+                  <p class="small text-muted-custom mb-0">Exploring culinary options and local experiences in Italy.</p>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          
+          <div class="col-12 col-md-6 col-lg-4 screen-item cat-ui">
+            <a href="03_Japan_Food-Local.png" class="text-decoration-none" style="color: inherit;">
+              <div class="screen-card">
+                <div class="screen-thumb-wrap">
+                  <img src="03_Japan_Food-Local.png" alt="Screen 5 Preview" />
+                  <span class="screen-index-badge">05</span>
+                  <span class="zoom-hint"><i class="bi bi-arrows-fullscreen"></i> Preview</span>
+                </div>
+                <div class="p-3">
+                  <h3 class="h5 fw-bold mb-1">Japan: Food & Local</h3>
+                  <p class="small text-muted-custom mb-0">Exploring culinary options and local experiences in Japan.</p>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          
+          <div class="col-12 col-md-6 col-lg-4 screen-item cat-ui">
+            <a href="08_Morocco_Culture.png" class="text-decoration-none" style="color: inherit;">
+              <div class="screen-card">
+                <div class="screen-thumb-wrap">
+                  <img src="08_Morocco_Culture.png" alt="Screen 6 Preview" />
+                  <span class="screen-index-badge">06</span>
+                  <span class="zoom-hint"><i class="bi bi-arrows-fullscreen"></i> Preview</span>
+                </div>
+                <div class="p-3">
+                  <h3 class="h5 fw-bold mb-1">Morocco: Culture</h3>
+                  <p class="small text-muted-custom mb-0">Exploring the rich cultural heritage of Morocco.</p>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <section id="details" class="mt-5 pt-4">
+          <div class="mb-4">
+            <h2 class="h3 fw-bold mb-0">Design System &amp; Project Notes</h2>
+            <div class="accent-rule"></div>
+          </div>
+          <div class="d-flex flex-column gap-3">
+            <details class="spec-details" open>
+              <summary>Tools &amp; Stack Used</summary>
+              <p class="text-muted-custom small mt-3 mb-0">
+                Designed in Figma with auto-layout frames and prototyped interactions. Built for the web using semantic HTML5, Bootstrap 5 grid/utilities, and pure CSS interactivity without JavaScript.
+              </p>
+            </details>
+
+            <details class="spec-details">
+              <summary>How to Access the Full Prototype</summary>
+              <p class="text-muted-custom small mt-3 mb-0">
+                Click the <strong>Open Figma File</strong> button in the hero or footer to inspect layers, spacing, and interactive prototype flows directly in Figma.
+              </p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div id="preview-1" class="lightbox">
+      <div class="lightbox-box">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="font-serif fw-bold fs-5">01. Landing / Hero Screen</span>
+          <a href="#screens" class="btn btn-sm btn-github px-3">Close ✕</a>
+        </div>
+        <img src="01_Intro.png" alt="Screen 1 Full Preview" />
+      </div>
+    </div>
+
+    <div id="preview-2" class="lightbox">
+      <div class="lightbox-box">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="font-serif fw-bold fs-5">02. Features Overview</span>
+          <a href="#screens" class="btn btn-sm btn-github px-3">Close ✕</a>
+        </div>
+        <img src="Screenshot 2026-11-27 204804.jpg" alt="Screen 2 Full Preview" />
+      </div>
+    </div>
+
+    <div id="preview-3" class="lightbox">
+      <div class="lightbox-box">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="font-serif fw-bold fs-5">03. Detailed View</span>
+          <a href="#screens" class="btn btn-sm btn-github px-3">Close ✕</a>
+        </div>
+        <img src="Screenshot 2026-11-27 204813.jpg" alt="Screen 3 Full Preview" />
+      </div>
+    </div>
+
+    <div id="preview-4" class="lightbox">
+      <div class="lightbox-box">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="font-serif fw-bold fs-5">04. Interactive Flow</span>
+          <a href="#screens" class="btn btn-sm btn-github px-3">Close ✕</a>
+        </div>
+        <img src="Screenshot 2026-11-27 204822.jpg" alt="Screen 4 Full Preview" />
+      </div>
+    </div>
+
+    <div id="preview-5" class="lightbox">
+      <div class="lightbox-box">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="font-serif fw-bold fs-5">05. UI Components</span>
+          <a href="#screens" class="btn btn-sm btn-github px-3">Close ✕</a>
+        </div>
+        <img src="Screenshot 2026-11-27 204831.jpg" alt="Screen 5 Full Preview" />
+      </div>
+    </div>
+
+    <div id="preview-6" class="lightbox">
+      <div class="lightbox-box">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="font-serif fw-bold fs-5">06. Responsive / Secondary View</span>
+          <a href="#screens" class="btn btn-sm btn-github px-3">Close ✕</a>
+        </div>
+        <img src="Screenshot 2026-11-27 204839.jpg" alt="Screen 6 Full Preview" />
+      </div>
+    </div>
+
+
+    <footer class="site-footer py-4 mt-5">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex gap-4">
+          <a
+            href="https://www.figma.com/design/C9bwUuFgz4u8y5BxbVw0Xn/Three-Stops--One-Passport-%E2%80%93-Digital-Travel-Diary?node-id=0-1&t=MXDTGpLuFOHLcoKT-1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link-custom"
+          >
+            <i class="bi bi-box-arrow-up-right"></i> Figma
+          </a>
+          <a
+            href="https://github.com/aryangulhare-oss/ThreeStopsOnePassport"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link-custom"
+          >
+            <i class="bi bi-github"></i> GitHub
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
